@@ -114,6 +114,7 @@ export const processInventoryData = (
 
     // 3. Build Continuous (Dense) Timeline
     const dayQtyMap = new Map<string, number>();
+    const daySourceMap = new Map<string, string>(); // Track source filename
     const recordsByDate = new Map<string, RawInventoryRecord[]>();
     
     records.forEach(r => {
@@ -136,6 +137,11 @@ export const processInventoryData = (
         let sum = 0;
         uniqueLocations.forEach(qty => sum += qty);
         dayQtyMap.set(dateKey, sum);
+        
+        // Capture first filename as source
+        if (dailyRecs.length > 0) {
+            daySourceMap.set(dateKey, dailyRecs[0].filename);
+        }
     });
 
     const history: DailySnapshot[] = [];
@@ -146,6 +152,7 @@ export const processInventoryData = (
         const dateObj = dateLookup[dateKey];
         
         const qty = dayQtyMap.has(dateKey) ? dayQtyMap.get(dateKey)! : 0;
+        const source = daySourceMap.get(dateKey);
         const prevQty = i > 0 ? history[i-1].available_qty : 0; 
         
         let delta = 0;
@@ -164,7 +171,8 @@ export const processInventoryData = (
             date: dateObj,
             available_qty: qty,
             delta,
-            is_outbound: isOutbound
+            is_outbound: isOutbound,
+            source_file: source
         });
     }
 

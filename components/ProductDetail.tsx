@@ -121,10 +121,11 @@ export const ProductDetail: React.FC<Props> = ({ product, onClose }) => {
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stock</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Change</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Source File</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
-                  {[...product.history].reverse().slice(0, 10).map((record, idx) => (
+                  {[...product.history].reverse().slice(0, 15).map((record, idx) => (
                     <tr key={idx} className="hover:bg-gray-50">
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                         {formatDate(record.date)}
@@ -137,6 +138,9 @@ export const ProductDetail: React.FC<Props> = ({ product, onClose }) => {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         {record.is_outbound ? 'Outbound' : record.delta > 0 ? 'Inbound' : record.available_qty === 0 ? 'Depleted' : 'No Movement'}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-xs text-gray-400 italic">
+                         {record.source_file ? record.source_file : 'Missing from snapshot'}
                       </td>
                     </tr>
                   ))}

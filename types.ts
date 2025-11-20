@@ -22,6 +22,7 @@ export interface DailySnapshot {
   available_qty: number;
   delta: number;
   is_outbound: boolean;
+  source_file?: string;
 }
 
 export interface ProcessedProduct {

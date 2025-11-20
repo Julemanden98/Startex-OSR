@@ -228,6 +228,7 @@ const App: React.FC = () => {
         config={thresholdConfig}
         onConfigChange={setThresholdConfig}
         processedData={processedData}
+        rawRecords={rawRecords}
       />
 
       {/* External Script for XLSX */}

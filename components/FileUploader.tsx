@@ -11,7 +11,7 @@ export const FileUploader: React.FC<Props> = ({ onFilesSelected, isProcessing })
     (e: React.DragEvent<HTMLDivElement>) => {
       e.preventDefault();
       if (isProcessing) return;
-      const files = Array.from(e.dataTransfer.files).filter(
+      const files = (Array.from(e.dataTransfer.files) as File[]).filter(
         (f) => f.name.endsWith('.xlsx') || f.name.endsWith('.xls') || f.name.endsWith('.csv')
       );
       if (files.length > 0) onFilesSelected(files);
