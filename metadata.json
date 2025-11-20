@@ -1,0 +1,5 @@
+{
+  "name": "Warehouse Monitor",
+  "description": "A React-based warehouse monitoring application replicating Power BI logic for inventory tracking, movement analysis, and inactivity classification.",
+  "requestFramePermissions": []
+}
